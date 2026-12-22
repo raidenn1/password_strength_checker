@@ -18,8 +18,13 @@ def check_password(password):
     score = 0
     all_same = True
     has_repeated = False
+
     has_sequence = False
+    sequence_number_count = 0
+    sequence_letter_count = 0
+
     has_common = False
+    
 
     #checks if there are repeated numbers/values
     #prevents python from accessing a character beyond the string
@@ -30,6 +35,31 @@ def check_password(password):
             print("identical letters are next to each other")
             has_repeated = True
 
+
+    #checks for number sequences
+    for i in range(len(password) - 1):
+        #checks if it is a number
+        if password[i].isdigit() and password[i + 1].isdigit():
+            #if the difference/add is 1 then there is a sequence
+            if int(password[i + 1]) - int(password[i]) == 1 or int(password[i]) - int(password[i + 1]) == 1:
+                sequence_number_count += 1
+
+    #checks for letter sequences
+    for i in range(len(password) - 1):
+        #checks if both characters are letters
+        if password[i].isalpha() and password[i + 1].isalpha():
+            #ord turns letters into numbers
+            #if the difference/add is 1 then there is a sequence
+                if ord(password[i + 1].lower()) - ord(password[i].lower()) == 1 or ord(password[i].lower()) - ord(password[i + 1].lower()) == 1:
+                    sequence_letter_count += 1
+                #if they arent consecutive
+                else:
+                  sequence_letter_count = 0
+        #if false make it 0
+        else:
+            sequence_letter_count = 0
+            
+    
 
     #checks if all letters are same
     #uses for loop to check password if all characters are next to each other
@@ -56,11 +86,15 @@ def check_password(password):
         if password in passwords:
             has_common = True
 
+    if sequence_letter_count >= 2:
+        has_sequence = True
+        print("Letter Sequence Found")
+        print(sequence_letter_count)
+
     
-
-    # if has_common == True:
-    #     print("Identical")
-
+    if sequence_number_count >= 2:
+        has_sequence = True
+        print("Number Sequence Found")
 
     if has_repeated == True:
         score -= 2
@@ -84,24 +118,24 @@ def check_password(password):
     if all_same == True:
         score -= 2
         print("They are all the same")
+
+    if has_sequence == True:
+        score -= 5
+    
     
 
-
-    if score <= 2:
-        print("password weak")
-
-    elif score <= 4:
-        print("password is easy to find")
-    elif score > 6:
-        print("password is not fully safe")
-    elif score > 8:
-        print("password is okay")
-    elif score > 10:
-        print("password weak")
+    if score <= 4:
+        print("Password: Weak")
+    elif score <= 8:
+        print("Password: Moderate")
+    elif score <= 12:
+        print("Password: Good")
+    else:
+        print("Password: Strong")
 
     return score
 
 
-results = check_password("password123")
+results = check_password("GoodPassword123")
 
 print(results)
