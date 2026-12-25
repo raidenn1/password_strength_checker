@@ -1,5 +1,6 @@
 import tkinter as tk
 from settings import *
+from tkinter import ttk
 
 #Main Window------
 
@@ -15,12 +16,16 @@ root.geometry("900x700")
 #prevents resizing
 root.resizable(False, False)
 
+
+root.configure(bg=BLACK_COLOR)
+
+
 #GUI Functions ------------
 
 def create_header():
         
     #header/frame
-    header = tk.Frame(root, bg=BLACK_COLOR)
+    header = tk.Frame(root, bg=GREY_COLOR)
     #x stretches horizontally, padx adds horizontal spacing
     header.pack(fill="x", padx=40, pady=30)
 
@@ -31,9 +36,9 @@ def create_header():
         #words displayed
         text="SecureCheck",
         #font/size/style
-        font=("Arial", 24, "bold"),
+        font=("Verdana", 24, "bold"),
         #background color
-        bg=BLACK_COLOR,
+        bg=GREY_COLOR,
         #text color
         fg=TEXT_COLOR)
 
@@ -44,8 +49,8 @@ def create_header():
     subtitle = tk.Label(
         header,
         text="Password Security Analyzer",
-        font=("Arial", 11),
-        bg=BLACK_COLOR,
+        font=("Trebuchet MS", 11),
+        bg=GREY_COLOR,
         fg=SUBTEXT_COLOR)
 
     subtitle.pack(anchor="w")
@@ -74,7 +79,7 @@ def create_input_card():
         #parent of password entry and button
         input_card,
         text="Enter a test password",
-        font=("Arial", 14, "bold"),
+        font=("Trebuchet MS", 14, "bold"),
         bg=GREY_COLOR,
         fg=TEXT_COLOR)
 
@@ -106,6 +111,7 @@ def create_input_card():
     show_password = tk.Checkbutton(
         input_card,
         text="Show Password",
+        font=("Trebuchet MS", 12),
         bg=GREY_COLOR,
         fg=TEXT_COLOR,
         #background while interacting
@@ -140,7 +146,80 @@ def create_input_card():
     
 
 def create_results_card():
-    pass
+    results_card = tk.Frame(
+        root,
+        bg=GREY_COLOR,
+        padx=25,
+        pady=25
+    )
+
+    results_card.pack(fill="x", padx=40, pady=20)
+
+    #recommendations title
+    recommendations_title = tk.Label(
+        results_card,
+        text="Password Recommendations",
+        font=("Segoe UI", 16, "bold"),
+        bg=GREY_COLOR,
+        fg=TEXT_COLOR
+    )
+
+    recommendations_title.pack(anchor="w", pady=(0, 15))
+
+    #recommendation 1
+    recommendation_1 = tk.Label(
+        results_card,
+        text="• Use at least 12 characters",
+        font=("Segoe UI", 11),
+        bg=GREY_COLOR,
+        fg=SUBTEXT_COLOR
+    )
+
+    recommendation_1.pack(anchor="w", pady=4)
+
+    #recommendation 2
+    recommendation_2 = tk.Label(
+        results_card,
+        text="• Include uppercase and lowercase letters",
+        font=("Segoe UI", 11),
+        bg=GREY_COLOR,
+        fg=SUBTEXT_COLOR
+    )
+
+    recommendation_2.pack(anchor="w", pady=4)
+
+    #recommendation 3
+    recommendation_3 = tk.Label(
+        results_card,
+        text="• Include numbers",
+        font=("Segoe UI", 11),
+        bg=GREY_COLOR,
+        fg=SUBTEXT_COLOR
+    )
+
+    recommendation_3.pack(anchor="w", pady=4)
+
+    #recommendation 4
+    recommendation_4 = tk.Label(
+        results_card,
+        text="• Include special characters",
+        font=("Segoe UI", 11),
+        bg=GREY_COLOR,
+        fg=SUBTEXT_COLOR
+    )
+
+    recommendation_4.pack(anchor="w", pady=4)
+
+    #recommendation 5
+    recommendation_5 = tk.Label(
+        results_card,
+        text="• Avoid common passwords and predictable sequences",
+        font=("Segoe UI", 11),
+        bg=GREY_COLOR,
+        fg=SUBTEXT_COLOR
+    )
+
+    recommendation_5.pack(anchor="w", pady=4)
 
 #GUI Build -------------------
 create_header()
