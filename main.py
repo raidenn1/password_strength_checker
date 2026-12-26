@@ -166,6 +166,40 @@ def create_results_card():
 
     recommendations_title.pack(anchor="w", pady=(0, 15))
 
+
+    def create_recommendation(text):
+        # row frame
+        recommendation_frame = tk.Frame(
+            results_card,
+            bg=GREY_COLOR
+        )
+
+        recommendation_frame.pack(anchor="w", pady=4)
+
+        # circle/checkmark
+        indicator = tk.Label(
+            recommendation_frame,
+            text="○",
+            font=("Segoe UI Symbol", 14, "bold"),
+            bg=GREY_COLOR,
+            fg=SUBTEXT_COLOR
+        )
+
+        indicator.pack(side="left", padx=(0, 10))
+
+        # recommendation text
+        recommendation_text = tk.Label(
+            recommendation_frame,
+            text=text,
+            font=("Segoe UI", 11),
+            bg=GREY_COLOR,
+            fg=SUBTEXT_COLOR
+        )
+
+        recommendation_text.pack(side="left")
+
+        return indicator
+
     #recommendation 1
     recommendation_1 = tk.Label(
         results_card,
