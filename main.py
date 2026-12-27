@@ -142,16 +142,17 @@ def create_input_card():
     #changes to east
     analyze_button.pack(anchor="e")
 
+    #return to use for create_results_card()
+    return password_entry
 
     
-
-def create_results_card():
+#password_entry in parameter so we can access it
+def create_results_card(password_entry):
     results_card = tk.Frame(
         root,
         bg=GREY_COLOR,
         padx=25,
-        pady=25
-    )
+        pady=25)
 
     results_card.pack(fill="x", padx=40, pady=20)
 
@@ -161,104 +162,81 @@ def create_results_card():
         text="Password Recommendations",
         font=("Segoe UI", 16, "bold"),
         bg=GREY_COLOR,
-        fg=TEXT_COLOR
-    )
+        fg=TEXT_COLOR)
 
     recommendations_title.pack(anchor="w", pady=(0, 15))
 
 
     def create_recommendation(text):
-        # row frame
+        #row frame
+        #creates rows for each rec
         recommendation_frame = tk.Frame(
             results_card,
-            bg=GREY_COLOR
-        )
+            bg=GREY_COLOR)
 
         recommendation_frame.pack(anchor="w", pady=4)
 
-        # circle/checkmark
+        #circle/checkmark
         indicator = tk.Label(
             recommendation_frame,
             text="○",
             font=("Segoe UI Symbol", 14, "bold"),
             bg=GREY_COLOR,
-            fg=SUBTEXT_COLOR
-        )
+            fg=SUBTEXT_COLOR)
 
         indicator.pack(side="left", padx=(0, 10))
 
-        # recommendation text
+        #recommendation text
         recommendation_text = tk.Label(
             recommendation_frame,
+            #equals text because we use the text from the parameter
             text=text,
             font=("Segoe UI", 11),
             bg=GREY_COLOR,
-            fg=SUBTEXT_COLOR
-        )
+            fg=SUBTEXT_COLOR)
 
         recommendation_text.pack(side="left")
 
-        return indicator
 
-    #recommendation 1
-    recommendation_1 = tk.Label(
-        results_card,
-        text="• Use at least 12 characters",
-        font=("Segoe UI", 11),
-        bg=GREY_COLOR,
-        fg=SUBTEXT_COLOR
-    )
+        #every time we use this function we need the indicator and the text that we want
+        return indicator, recommendation_text
 
-    recommendation_1.pack(anchor="w", pady=4)
 
-    #recommendation 2
-    recommendation_2 = tk.Label(
-        results_card,
-        text="• Include uppercase and lowercase letters",
-        font=("Segoe UI", 11),
-        bg=GREY_COLOR,
-        fg=SUBTEXT_COLOR
-    )
 
-    recommendation_2.pack(anchor="w", pady=4)
+    #writes each reccomendation using create_recommendation()
+    length_indicator, length_text = create_recommendation("Requires 8 characters")
 
-    #recommendation 3
-    recommendation_3 = tk.Label(
-        results_card,
-        text="• Include numbers",
-        font=("Segoe UI", 11),
-        bg=GREY_COLOR,
-        fg=SUBTEXT_COLOR
-    )
+    case_indicator, case_text = create_recommendation("Include uppercase and lowercase letters")
 
-    recommendation_3.pack(anchor="w", pady=4)
+    number_indicator, number_text = create_recommendation("Include numbers")
 
-    #recommendation 4
-    recommendation_4 = tk.Label(
-        results_card,
-        text="• Include special characters",
-        font=("Segoe UI", 11),
-        bg=GREY_COLOR,
-        fg=SUBTEXT_COLOR
-    )
+    special_indicator, special_text = create_recommendation("Include special characters")
 
-    recommendation_4.pack(anchor="w", pady=4)
+    common_indicator, common_text = create_recommendation("Avoid common passwords")
 
-    #recommendation 5
-    recommendation_5 = tk.Label(
-        results_card,
-        text="• Avoid common passwords and predictable sequences",
-        font=("Segoe UI", 11),
-        bg=GREY_COLOR,
-        fg=SUBTEXT_COLOR
-    )
 
-    recommendation_5.pack(anchor="w", pady=4)
+        # length_indicator.config(text="✓",fg=SUCCESS_COLOR)
+        # length_text.config(fg=SUCCESS_COLOR)
+
+
+    #function to constantly checking the user entry input status
+    def update_recommendations():
+        #acess to password
+        password = password_entry.get()
+
+        print(password)
+
+
+
+
+    return update_recommendations
 
 #GUI Build -------------------
 create_header()
-create_input_card()
-create_results_card()
+#retrieves password on what user types
+password_entry = create_input_card()
+#creates recommendations and saves update funcion for use
+update_recommendations = create_results_card(password_entry)
 
 # keeps the window running
 root.mainloop()
